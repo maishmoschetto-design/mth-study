@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="神奇树屋精读" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>神奇树屋 · 第一季全 38 册互动精读馆</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>" />
+  <link rel="stylesheet" href="styles.css?v1" />
+</head>
+<body data-theme="light">
+  <div id="vaultLockScreen" class="vault-lock-screen">
+    <form id="vaultUnlockForm" class="vault-lock-card" onsubmit="return false;">
+      <div class="vault-icon">🌳</div>
+      <h1 style="margin:0 0 6px;font-size:21px;">神奇树屋 · 全 38 册家庭私密精读馆</h1>
+      <p style="margin:0 0 18px;font-size:13.5px;color:var(--muted);">
+        本站全部图文与原版有声书均经 AES-256 加密保存，请输入家庭密码或亲友激活码解锁进入。
+      </p>
+      <input
+        id="vaultPassInput"
+        class="vault-input"
+        type="password"
+        autocomplete="current-password"
+        placeholder="请输入访问密码或激活码"
+        required
+      />
+      <div id="vaultErrorMsg" class="vault-error hidden"></div>
+      <label class="vault-remember">
+        <input type="checkbox" id="vaultRememberChk" checked />
+        <span>记住本机设备，下次打开免再输入</span>
+      </label>
+      <button id="vaultUnlockBtn" type="submit" class="pill-btn primary" style="width:100%;justify-content:center;font-size:15px;min-height:46px;">
+        🔓 解锁进入精读馆
+      </button>
+      <button type="button" id="openAdminFromLockBtn" class="vault-admin-link">
+        ⚙️ 管理员入口：生成 / 管理亲友激活码
+      </button>
+    </form>
+  </div>
+
+  <div id="appRoot"></div>
+
+  <!-- Admin Sharecode Manager Modal -->
+  <div id="dmAdminBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card dm-admin-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:18px;">🔑 亲友激活码管理后台（每码限设备数）</h3>
+        <button id="dmAdminCloseBtn" class="pill-btn" style="min-height:32px;padding:4px 12px;">✕ 关闭</button>
+      </div>
+
+      <div id="dmAdminLoginBox">
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px;">请输入管理员密码验证身份后管理分享链接：</p>
+        <div class="dm-admin-row">
+          <input id="dmAdminSecretInput" class="dm-admin-input" type="password" placeholder="管理员密码" />
+          <button id="dmAdminLoginBtn" class="pill-btn primary">验证进入</button>
+        </div>
+        <div id="dmAdminLoginErr" class="vault-error hidden"></div>
+      </div>
+
+      <div id="dmAdminPanelBody" class="hidden">
+        <div style="background:var(--surface-soft);padding:12px;border-radius:14px;border:1px solid var(--border);margin-bottom:14px;">
+          <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">✨ 新建亲友专属激活码与分享链接</div>
+          <div class="dm-admin-row">
+            <input id="dmNewNote" class="dm-admin-input" type="text" placeholder="备注给谁用（如：表姐家iPad）" />
+            <input id="dmNewMax" class="dm-admin-input" type="number" min="1" max="50" value="3" style="max-width:90px;flex:0 0 90px;" title="最多绑定设备数" />
+            <input id="dmNewCode" class="dm-admin-input" type="text" placeholder="自定义码(留空自动生成)" style="max-width:170px;" />
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button id="dmCreateCodeBtn" class="pill-btn primary">➕ 生成 3 设备激活码</button>
+            <span id="dmCreateStatus" style="font-size:12.5px;color:var(--primary-dark);font-weight:700;"></span>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;">已生成激活码列表</strong>
+          <button id="dmRefreshCodesBtn" class="pill-btn" style="min-height:30px;padding:3px 10px;font-size:12px;">🔄 刷新设备状态</button>
+        </div>
+        <div id="dmCodesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="boot.js?v1"></script>
+</body>
+</html>
